@@ -1,6 +1,6 @@
 # parareal-systems.github.io
 
-The website of [Parareal Systems](https://github.com/Parareal-Systems): <https://parareal-systems.github.io/>
+The website of [Parareal Systems](https://github.com/Parareal-Systems): <https://parareal.systems/>
 
 One page of plain HTML and CSS in [`site/`](site), with no build step. To look at it:
 
