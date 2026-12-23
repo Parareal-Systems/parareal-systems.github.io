@@ -1,65 +1,418 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parareal Systems</title>
-<meta name="description" content="Self-hosted tools for talking characters, games and smart homes. They run on your own machines.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05080f">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Parareal Systems">
-<meta property="og:description" content="Self-hosted tools for talking characters, games and smart homes.">
-<meta property="og:url" content="https://parareal.systems/">
-<meta property="og:image" content="https://parareal.systems/banner.jpg">
-<link rel="canonical" href="https://parareal.systems/">
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <h1><img src="banner.jpg" width="2048" height="768" alt="Parareal Systems"></h1>
-</header>
-<main>
-  <p class="lead">Self-hosted tools for talking characters, games and smart homes. They run on your own machines.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parareal Systems</title>
+    <meta
+      name="description"
+      content="Self-hosted tools for talking characters, games and smart homes. They run on your own machines."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070c14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Parareal Systems" />
+    <meta
+      property="og:description"
+      content="Self-hosted tools for talking characters, games and smart homes."
+    />
+    <meta property="og:url" content="https://parareal.systems/" />
+    <meta property="og:image" content="https://parareal.systems/banner.jpg" />
+    <link rel="canonical" href="https://parareal.systems/" />
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-  <section class="project">
-    <h2>Parley</h2>
-    <div>
-      <p>A server for talking characters: a language model, voices and speech input behind one protocol. Use it for a game character, an avatar, a kiosk or a web page.</p>
-      <p class="links"><a href="https://parareal.systems/Parley/">Read the guide</a> <a href="https://github.com/Parareal-Systems/Parley">Parley on GitHub</a></p>
+    <link rel="stylesheet" href="style.css" />
+    <noscript
+      ><style>
+        #loft,
+        #returnRoom,
+        #hearth .mobile,
+        #game > a {
+          display: none !important;
+        }
+        #normal[hidden] {
+          display: block !important;
+        }
+        #hearth {
+          grid-template-columns: 1fr;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <div id="loft">
+      <div class="bar">
+        <b>✧ PARAREAL SYSTEMS</b><a id="standard" href="#normal">Standard view</a
+        ><button id="roomMute" class="icon-button" aria-label="Mute" title="Mute" data-muted="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path class="waves" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+            <path class="silent" d="m16 9 6 6m0-6-6 6" />
+          </svg></button
+        ><button
+          id="phoneKey"
+          class="icon-button"
+          aria-label="Open phone"
+          title="Open phone"
+          aria-controls="phone"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="5.5" y="2" width="13" height="20" rx="3" />
+            <path d="M10 5h4m-3 14h2" />
+          </svg>
+        </button>
+      </div>
+      <div class="desk">
+        <div id="room">
+          <div class="hint" id="hint">
+            The "Living" room · Drag to rotate. Try the door, console or board game.
+          </div>
+          <div id="world"></div>
+          <div class="controls">
+            <button id="left" aria-label="Rotate left">↶</button><button id="homeView">Reset view</button
+            ><button id="right" aria-label="Rotate right">↷</button>
+          </div>
+        </div>
+        <aside hidden>
+          <button id="closeSide" aria-label="Close phone">×</button>
+          <div id="phone">
+            <div class="status">HEARTH <i></i> ▰</div>
+            <button id="pull" aria-expanded="false" aria-controls="shade">
+              <span id="date"></span><time></time
+              ><strong id="summary" role="status">Guides and updates</strong>
+              <span>Swipe down or tap to see notifications</span><span>⌄</span>
+            </button>
+            <div id="shade" hidden>
+              <button id="fold">⌃　Notifications</button>
+              <a aria-haspopup="dialog" id="hearthLink" href="#hearth"
+                ><b>Hearth · Simulation →</b
+                ><span id="notice">Select the front door to simulate a knock.</span></a
+              >
+              <a aria-haspopup="dialog" href="https://parareal.systems/Parley/"
+                ><b>Parley · User guide →</b>Give a character a voice</a
+              >
+              <a
+                aria-haspopup="dialog"
+                href="https://parareal.systems/game-asset-engine/guide/first-asset"
+                ><b>Game Asset Engine · Guide →</b>Make your first 3D asset</a
+              >
+              <a
+                aria-haspopup="dialog"
+                href="https://parareal.systems/game-asset-engine/guide/talking-portraits"
+                ><b>Animation · Guide →</b>Animate a portrait to match a voice</a
+              >
+              <details id="alertSettings">
+                <summary>Alert settings</summary>
+                <label><input id="light" type="checkbox" checked /> Living room lights</label>
+                <label><input id="speech" type="checkbox" /> Announce knocks with an AI-generated voice</label>
+                <p id="log">This demo controls only the 3D room.</p>
+              </details>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
-  </section>
+    <dialog id="reader" aria-labelledby="readerName">
+      <div class="bar">
+        <b id="readerName"></b><a id="external" target="_blank" rel="noopener">Open in new tab ↗</a
+        ><button id="closeReader" autofocus>Close ×</button>
+      </div>
+      <p id="guideNote">If the guide doesn’t load here, open it in a new tab.</p>
+      <div id="readerBody"></div>
+    </dialog>
+    <dialog id="work">
+      <div class="bar">
+        <b>Table Top Assistant</b
+        ><a href="https://parareal.systems/table-top-assistant/" target="_blank" rel="noopener"
+          >Open in new tab ↗</a
+        ><button id="dismiss">Close ×</button>
+      </div>
+      <p>
+        The workshop needs an internet connection. If it doesn’t load, open it in a new tab. Campaigns
+        saved here may only be available in this window.
+      </p>
+      <iframe title="Campaign workshop" allow="fullscreen"></iframe>
+    </dialog>
 
-  <section class="project">
-    <h2>Table Top Assistant</h2>
-    <div>
-      <p>A tabletop for a group of friends: maps, rules, dice, voiced characters, and a workshop to build campaigns. The workshop runs in your browser, with nothing to install.</p>
-      <p class="links"><a href="https://parareal.systems/table-top-assistant/">Open the workshop</a> <a href="https://github.com/Parareal-Systems/table-top-assistant">Table Top Assistant on GitHub</a></p>
+    <div id="normal" hidden>
+      <nav aria-label="Main">
+        <a id="returnRoom" href="#room">← 3D view</a><a href="#tools">Projects</a
+        ><a href="#creed">Our creed</a><a href="#coming-soon">Coming soon</a
+        ><a href="https://github.com/Parareal-Systems">GitHub ↗</a>
+      </nav>
+      <header>
+        <img src="banner.jpg" width="2048" height="768" alt="Parareal Systems" />
+        <h1>Bring your world <em>to life.</em></h1>
+        <p>
+          Build a game, give a character a voice, or create a home that responds to you. Run it all on
+          your own hardware.
+        </p>
+        <a class="button" href="#tools">Explore the tools ↓</a>
+      </header>
+      <main>
+        <section id="creed">
+          <div>
+            <small>Our creed</small>
+            <h2>People should control the worlds they build and the homes they live in.</h2>
+          </div>
+          <div>
+            <p>
+              We build AI tools to help indie developers afford their first hire. We don’t want AI to
+              replace the people who make games.
+            </p>
+            <p>
+              A rough model of a creature chasing you through a level can tell you whether the chase is
+              fun. You should be able to test that idea before you can afford a team.
+            </p>
+            <p>
+              Share a demo to find your first players. Pitch a working prototype, crowdfund the next
+              stage or sell a playable beta. That support can help you pay artists, animators, writers,
+              musicians and other developers to shape the game with you.
+            </p>
+            <p>
+              These tools can also make a real home feel alive. A 3D model could show which lights are
+              on. Speech recognition and computer vision could let you ask, “Did I leave the garage door
+              open?” and hear what the camera sees.
+            </p>
+            <p>
+              When pain, fatigue or limited mobility makes a trip downstairs difficult, checking the
+              garage from bed can make a difference. A blind or low-vision resident could ask for a
+              spoken description of the front porch. Someone who is deaf or hard of hearing could choose
+              a light or a vibration on their wrist when the doorbell rings.
+            </p>
+            <p>
+              You should decide when your home can see or hear, what it remembers and how it responds.
+              Running AI on hardware you own helps keep those choices in your hands, even if a provider
+              raises its prices or shuts down.
+            </p>
+          </div>
+        </section>
+        <section id="tools">
+          <small>Public projects</small>
+          <h2>Tools you can run at home</h2>
+          <div class="grid">
+            <article>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path d="M16 2 29 9v14l-13 7L3 23V9Z M3 9l13 7 13-7M16 16v14M9 6l13 7v5" />
+              </svg>
+              <h3>Game Asset Engine</h3>
+              <p>
+                Start with a description or concept art. Build a textured 3D model, rig it for animation,
+                or render a sprite sheet for a 2D game. The local workflow uses ComfyUI, Docker and an
+                NVIDIA GPU.
+              </p>
+              <div>
+                <a href="https://parareal.systems/game-asset-engine/">Read the guides ↗</a>
+                <a
+                  href="https://github.com/Parareal-Systems/game-asset-engine"
+                  aria-label="Game Asset Engine source"
+                  >Source</a
+                >
+              </div>
+            </article>
+            <article>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path d="M3 13v6m5-11v16m5-21v26m6-20v14m5-18v22m5-15v8" />
+              </svg>
+              <h3>Parley</h3>
+              <p>
+                Give a game character a voice. Parley turns a player’s speech into text and speaks the
+                character’s reply one sentence at a time. If the player interrupts, Parley keeps track of
+                how much they heard.
+              </p>
+              <div>
+                <a href="https://parareal.systems/Parley/">Read the guide ↗</a>
+                <a href="https://github.com/Parareal-Systems/Parley" aria-label="Parley source"
+                  >Source</a
+                >
+              </div>
+            </article>
+            <article>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path d="M2 7l9-4 10 4 9-4v22l-9 4-10-4-9 4Z M11 3v22M21 7v22" />
+              </svg>
+              <h3>Table Top Assistant</h3>
+              <p>
+                Draw maps, write quests and test encounters in your browser. Export your campaign to play
+                alone or with friends. Connect Parley for character voices and Game Asset Engine for
+                artwork.
+              </p>
+              <div>
+                <a href="https://parareal.systems/table-top-assistant/">Open the workshop ↗</a>
+                <a
+                  href="https://github.com/Parareal-Systems/table-top-assistant"
+                  aria-label="Table Top Assistant source"
+                  >Source</a
+                >
+              </div>
+            </article>
+            <article>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path d="M2 15 16 3l14 12M6 12v16h20V12M12 28v-9h8v9" />
+              </svg>
+              <h3>Smarty Home</h3>
+              <p>
+                Deploy your smart home services with Helm on a single-node k3s cluster. Keep your
+                network, camera and storage settings in a local file.
+              </p>
+              <div>
+                <a href="https://github.com/Parareal-Systems/smarty-home#readme">Setup guide ↗</a>
+                <a href="https://github.com/Parareal-Systems/smarty-home" aria-label="Smarty Home source"
+                  >Source</a
+                >
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="coming-soon" aria-labelledby="soon-title">
+          <h2 id="soon-title">Coming soon</h2>
+          <article class="hearth upcoming" id="hearth">
+            <section class="intro">
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M16 30C5 30 2 20 8 12c0 4 2 5 3 5 5-5 5-10 4-15 9 6 13 13 11 20-1 5-5 8-10 8ZM16 30c-6-3-4-7 1-12 0 4 7 7-1 12Z"
+                />
+              </svg>
+              <small>Parley + Home Assistant</small>
+              <h3>Hearth, a voice for your home</h3>
+              <p>
+                We’re connecting Parley to Home Assistant so you can ask questions aloud and hear
+                Hearth’s replies. If someone knocks while you’re upstairs, you could ask Hearth to
+                describe what’s on the porch.
+              </p>
+              <p>
+                Camera access is off by default. If you enable it, Hearth can check a still image when
+                you ask. Choose a local vision model to keep images at home. A cloud model sends them to
+                the provider.
+              </p>
+              <p>
+                <strong>Try a sample question.</strong> Hearth’s voice is AI-generated. The demo plays prerecorded replies.
+                The light setting controls the 3D room. The camera check and face recognition are
+                simulated. The demo doesn’t use your microphone, camera or Home Assistant server.
+              </p>
+            </section>
+            <section class="mobile" aria-label="Sample Home Assistant phone">
+              <header>
+                <b>Home Assistant</b
+                ><button
+                  id="demoMute"
+                  class="icon-button"
+                  aria-label="Mute"
+                  title="Mute"
+                  data-muted="false"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 9h4l5-4v14l-5-4H3Z" />
+                    <path class="waves" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+                    <path class="silent" d="m16 9 6 6m0-6-6 6" />
+                  </svg>
+                </button>
+              </header>
+              <span class="orb" aria-hidden="true"></span>
+              <h4>Ask Hearth</h4>
+              <small>Simulated home · AI-generated voice</small>
+              <p id="asked" hidden></p>
+              <p id="match" hidden>Porch camera · Face recognized (simulation)</p>
+              <p id="reply" role="status">What would you like to know about the house?</p>
+              <a id="viewLights" href="#room" hidden>View living room lights →</a>
+              <button id="replay" hidden>Replay answer</button>
+              <p id="audioNote"></p>
+              <button class="prompt">Who knocked?</button>
+              <button class="prompt">Which lights are still on?</button>
+              <button class="prompt">What’s on the porch?</button>
+            </section>
+          </article>
+          <article class="upcoming" id="game" aria-labelledby="game-name">
+            <section class="game-heading">
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M10 9h12q5 0 6 6l2 9q0 6-5 3l-5-5h-8l-5 5q-5 3-5-3l2-9q1-6 6-6ZM7 16h7m-3.5-3.5v7M21 17h2m1-4h2M16 9V5h5"
+                />
+              </svg>
+              <small>Life simulation</small>
+              <h3 id="game-name">And So They Did</h3>
+            </section>
+            <figure aria-label="And So They Did gallery">
+              <input type="radio" id="art1" name="art" checked />
+              <label class="concept" for="art1" aria-label="Town, Concept art"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 16 16 4l4 4L8 20l-5 1z M13 7l4 4 M4 16l4 4" /></svg
+                >Town</label
+              >
+              <img
+                src="town-waterfront-village.png"
+                alt="Hillside homes overlooking the marina"
+                loading="lazy"
+              />
+              <span class="badge concept"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 16 16 4l4 4L8 20l-5 1z M13 7l4 4 M4 16l4 4" /></svg
+                >Concept art<span class="frame-name">Town</span
+                ><span class="counter">01 / 04</span></span
+              >
+              <input type="radio" id="art3" name="art" />
+              <label class="concept" for="art3" aria-label="Kitchen, Concept art"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 16 16 4l4 4L8 20l-5 1z M13 7l4 4 M4 16l4 4" /></svg
+                >Kitchen</label
+              >
+              <img
+                src="A-daylight.png"
+                alt="A family at home with breakfast choices on screen"
+                loading="lazy"
+              />
+              <span class="badge concept"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 16 16 4l4 4L8 20l-5 1z M13 7l4 4 M4 16l4 4" /></svg
+                >Concept art<span class="frame-name">Kitchen</span
+                ><span class="counter">02 / 04</span></span
+              >
+              <input type="radio" id="art2" name="art" />
+              <label class="render" for="art2" aria-label="Home, Game render"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2 22 7.5v10L12 23 2 17.5v-10z M2 7.5 12 13l10-5.5 M12 13v10" /></svg
+                >Home</label
+              >
+              <img src="blue-duplex.png" alt="A blue duplex and its shared driveway" loading="lazy" />
+              <span class="badge render"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2 22 7.5v10L12 23 2 17.5v-10z M2 7.5 12 13l10-5.5 M12 13v10" /></svg
+                >Game render<span class="frame-name">Home</span
+                ><span class="counter">03 / 04</span></span
+              >
+              <input type="radio" id="art4" name="art" />
+              <label class="render" for="art4" aria-label="Pier, Game render"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2 22 7.5v10L12 23 2 17.5v-10z M2 7.5 12 13l10-5.5 M12 13v10" /></svg
+                >Pier</label
+              >
+              <img src="town-pier.png" alt="A sailboat moored beside a wooden pier" loading="lazy" />
+              <span class="badge render"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2 22 7.5v10L12 23 2 17.5v-10z M2 7.5 12 13l10-5.5 M12 13v10" /></svg
+                >Game render<span class="frame-name">Pier</span
+                ><span class="counter">04 / 04</span></span
+              >
+            </figure>
+            <section class="synopsis">
+              <p>
+                You build a town and narrate the lives of its residents. They go to work, pay bills and
+                form relationships. What happens when you tell a family that an old friend is moving in
+                next door?
+              </p>
+              <p>
+                In a life sim, the same rules can produce a different story each time. And So They Did
+                extends procedural generation to conversation. Parley writes the residents’ replies as
+                your story unfolds. In the current build, you read their answers on screen.
+              </p>
+            </section>
+            <a href="#room">← Back to the 3D room</a>
+          </article>
+        </section>
+      </main>
     </div>
-  </section>
-
-  <section class="project">
-    <h2>Game Asset Engine</h2>
-    <div>
-      <p>From concept art to a rigged, animated game asset, with ComfyUI in Docker. It needs an NVIDIA graphics card.</p>
-      <p class="links"><a href="https://parareal.systems/game-asset-engine/">Read the guides</a> <a href="https://github.com/Parareal-Systems/game-asset-engine">Game Asset Engine on GitHub</a></p>
-    </div>
-  </section>
-
-  <section class="project">
-    <h2>Smarty Home</h2>
-    <div>
-      <p>A Helm chart that runs a smart home on a single-node k3s cluster.</p>
-      <p class="links"><a href="https://github.com/Parareal-Systems/smarty-home">Smarty Home on GitHub</a></p>
-    </div>
-  </section>
-</main>
-<footer>
-  <a href="https://github.com/Parareal-Systems">All projects</a>
-  <a href="https://github.com/Parareal-Systems/.github/blob/main/CONTRIBUTING.md">How to contribute</a>
-  <a href="https://github.com/Parareal-Systems/.github/blob/main/SECURITY.md">Report a security problem</a>
-</footer>
-</body>
+    <script src="room.js"></script>
+    <script src="hearth.js"></script>
+  </body>
 </html>
