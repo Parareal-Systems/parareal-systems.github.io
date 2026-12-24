@@ -189,6 +189,12 @@ footer {
 article:nth-child(4) svg {
   stroke: #ffba9d;
 }
+.grid article:nth-child(5) svg {
+  stroke: #f3d58a;
+}
+.grid article:nth-child(6) svg {
+  stroke: #ffa9c9;
+}
 .winslow {
   margin: 32px 0 16px;
 }
