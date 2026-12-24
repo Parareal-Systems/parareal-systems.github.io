@@ -262,7 +262,7 @@ function roomLink(hash) {
 function updateRoom() {
   clearTimeout(timer);
   setLighting();
-  id("hearthLink").href = roomLink("#hearth");
+  id("winslowLink").href = roomLink("#winslow");
 }
 function restoreLighting() {
   let saved;
@@ -303,14 +303,14 @@ id("speech").onchange = () => {
     ? "Spoken alerts off."
     : muted
       ? "Unmute to hear the next alert."
-      : "Hearth will speak after the next knock.";
+      : "Winslow will speak after the next knock.";
 };
 door.onclick = () => {
   count++;
   showPhone();
   const text = "It looks like your mother is at the door.";
   id("notice").textContent = "Knock #" + count + " — " + text;
-  id("summary").textContent = "Hearth · Someone knocked";
+  id("summary").textContent = "Winslow · Someone knocked";
   setLighting(true);
   clearTimeout(timer);
   timer = setTimeout(() => setLighting(), 2600);
@@ -343,16 +343,16 @@ boardSurface.onclick = () => {
 };
 id("dismiss").onclick = () => id("work").close();
 function openNotice(link) {
-  const local = link.id === "hearthLink";
+  const local = link.id === "winslowLink";
   const title = link.querySelector("b").textContent.replace(" →", "");
   id("readerName").textContent = title;
   id("external").href = link.href;
   id("guideNote").hidden = local;
   const body = id("readerBody");
   if (local) {
-    const card = id("hearth");
+    const card = id("winslow");
     const slot = document.createElement("div");
-    slot.id = "hearthSlot";
+    slot.id = "winslowSlot";
     card.before(slot);
     body.append(card);
   } else {
@@ -373,10 +373,10 @@ document.querySelectorAll("#shade a").forEach((link) => {
 });
 id("closeReader").onclick = () => id("reader").close();
 id("reader").onclose = () => {
-  const slot = id("hearthSlot");
+  const slot = id("winslowSlot");
   if (slot) {
-    slot.replaceWith(id("hearth"));
-    resetHearthAudio();
+    slot.replaceWith(id("winslow"));
+    resetWinslowAudio();
   }
   id("readerBody").replaceChildren();
 };

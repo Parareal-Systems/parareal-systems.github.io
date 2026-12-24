@@ -136,7 +136,7 @@ function ask(i, question) {
   byId("reply").textContent = i === 0 ? examples[i][0] : "Thinking… " + examples[i][0];
   byId("replay").hidden = true;
   byId("audioNote").textContent = muted ? "Sound muted." : "";
-  document.querySelector("#hearth .mobile").classList.add("waiting");
+  document.querySelector("#winslow .mobile").classList.add("waiting");
   if (i === 0) {
     say(examples[0][0], true);
     pending = setTimeout(() => {
@@ -149,7 +149,7 @@ function ask(i, question) {
     }, 1850);
   } else pending = setTimeout(finish, 1300);
   function finish() {
-    document.querySelector("#hearth .mobile").classList.remove("waiting");
+    document.querySelector("#winslow .mobile").classList.remove("waiting");
     byId("viewLights").hidden = i !== 1;
     answer = i === 1 ? examples[1][1]() : examples[i][1];
     byId("reply").textContent = answer;
@@ -158,7 +158,7 @@ function ask(i, question) {
   }
 }
 document
-  .querySelectorAll("#hearth .prompt")
+  .querySelectorAll("#winslow .prompt")
   .forEach((btn, i) => (btn.onclick = () => ask(i, btn.textContent)));
 function syncAnswer() {
   if (!byId("viewLights").hidden) {
@@ -186,16 +186,16 @@ byId("viewLights").onclick = (event) => {
   setTimeout(() => (lamp.style.outline = ""), 3000);
 };
 byId("replay").onclick = () => say(answer, true);
-function resetHearthAudio() {
+function resetWinslowAudio() {
   stopAudio();
   clearTimeout(pending);
   if (!answer) {
-    document.querySelector("#hearth .mobile").classList.remove("waiting");
+    document.querySelector("#winslow .mobile").classList.remove("waiting");
     byId("match").hidden = true;
     byId("asked").hidden = true;
     byId("reply").textContent = "What would you like to know about the house?";
   }
 }
 window.addEventListener("hashchange", () => {
-  if (location.hash === "#room" || !location.hash) resetHearthAudio();
+  if (location.hash === "#room" || !location.hash) resetWinslowAudio();
 });
