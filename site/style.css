@@ -195,6 +195,13 @@ article:nth-child(4) svg {
 .grid article:nth-child(6) svg {
   stroke: #ffa9c9;
 }
+.grid article:nth-child(7) svg {
+  stroke: #bfe08a;
+}
+/* An odd number of cards: the last one fills its row */
+.grid article:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .winslow {
   margin: 32px 0 16px;
 }
