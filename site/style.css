@@ -305,7 +305,8 @@ figure .badge {
   grid-template-columns: 1fr 1fr;
   gap: 4%;
 }
-#game .synopsis p {
+#game .synopsis p,
+#game .mods {
   margin: 0;
 }
 #game .sources {
