@@ -302,6 +302,14 @@ figure .badge {
 #game .synopsis p {
   margin: 0;
 }
+#game .sources {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+#game .sources a {
+  color: inherit;
+}
 #game > a {
   align-self: flex-start;
   font-size: 15px;
@@ -334,9 +342,6 @@ figure .badge {
   justify-content: center;
   gap: 9px;
   font-weight: 600;
-}
-#game .concept {
-  --medium: #ffd38a;
 }
 #game .render {
   --medium: #74ead5;
