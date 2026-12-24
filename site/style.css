@@ -189,7 +189,7 @@ footer {
 article:nth-child(4) svg {
   stroke: #ffba9d;
 }
-.hearth {
+.winslow {
   margin: 32px 0 16px;
 }
 .upcoming {
@@ -197,13 +197,13 @@ article:nth-child(4) svg {
   border-color: #473350;
   border-radius: 18px;
 }
-.hearth svg {
+.winslow svg {
   stroke: #ff9776;
 }
 .upcoming small {
   color: #ffba9d;
 }
-.hearth p {
+.winslow p {
   margin-bottom: 0;
   max-width: 85ch;
 }
@@ -608,10 +608,10 @@ figure .badge {
   top: 0;
   z-index: 2;
 }
-#reader:has(#hearth) {
+#reader:has(#winslow) {
   max-width: 1140px;
 }
-#reader #hearth {
+#reader #winslow {
   margin: 0;
   border: 0;
   border-radius: 0;
@@ -806,21 +806,21 @@ figure .badge {
   }
 }
 
-#hearth {
+#winslow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
   align-items: center;
   gap: 4%;
   padding: 4%;
 }
-#hearth .intro {
+#winslow .intro {
   display: block;
   margin: 0;
 }
-#hearth .intro p {
+#winslow .intro p {
   margin: 15px 0;
 }
-#hearth .mobile {
+#winslow .mobile {
   display: block;
   background: linear-gradient(160deg, #243751, #161627);
   border: 8px solid #080a10;
@@ -852,7 +852,7 @@ figure .badge {
   left: 50%;
   transform: translateX(-50%);
 }
-#hearth .mobile header {
+#winslow .mobile header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -861,7 +861,7 @@ figure .badge {
   padding: 0 0 12px;
   font-size: 13px;
 }
-#hearth button {
+#winslow button {
   cursor: pointer;
   border: 1px solid #ffffff30;
   border-radius: 12px;
@@ -870,21 +870,21 @@ figure .badge {
   padding: 9px 11px;
   font: inherit;
 }
-#hearth button:hover {
+#winslow button:hover {
   background: #415779;
 }
-#hearth .mobile small {
+#winslow .mobile small {
   text-align: center;
   color: #a9e4ff;
   margin: 8px 0;
   font-size: 11px;
 }
-#hearth .mobile h4 {
+#winslow .mobile h4 {
   text-align: center;
   margin: 0;
   font-size: 22px;
 }
-#hearth .orb {
+#winslow .orb {
   display: block;
   width: 48px;
   height: 48px;
@@ -893,7 +893,7 @@ figure .badge {
   box-shadow: 0 0 26px #ff846044;
   margin: 10px auto;
 }
-#hearth .waiting .orb {
+#winslow .waiting .orb {
   animation: listen 1s ease-in-out infinite alternate;
 }
 @keyframes listen {
@@ -903,55 +903,55 @@ figure .badge {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #hearth .waiting .orb {
+  #winslow .waiting .orb {
     animation: none;
   }
 }
-#hearth .mobile p {
+#winslow .mobile p {
   font-size: 15px;
   line-height: 1.42;
   margin: 10px 0;
   color: white;
 }
-#hearth #asked {
+#winslow #asked {
   margin-left: auto;
   background: #196068;
   border-radius: 15px 15px 2px 15px;
   width: fit-content;
   padding: 9px 12px;
 }
-#hearth #reply {
+#winslow #reply {
   background: #ffffff10;
   padding: 12px;
   border-radius: 15px 15px 15px 2px;
 }
-#hearth .mobile .prompt {
+#winslow .mobile .prompt {
   display: block;
   text-align: left;
   width: 100%;
   margin: 6px 0;
 }
-#hearth .mobile #audioNote {
+#winslow .mobile #audioNote {
   font-size: 12px;
   color: #b6d7ef;
 }
-#hearth [hidden] {
+#winslow [hidden] {
   display: none;
 }
 @media (max-width: 780px) {
-  #hearth {
+  #winslow {
     grid-template-columns: 1fr;
     gap: 22px;
     padding: 20px;
   }
-  #hearth .mobile {
+  #winslow .mobile {
     max-width: 360px;
     margin: auto;
   }
 }
 #loft .bar #phoneKey,
 #loft .bar #roomMute,
-#hearth #demoMute {
+#winslow #demoMute {
   display: grid;
   place-items: center;
   width: 42px;
